@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Craving Hub | Ankita Sadangi Premium Restaurant</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- STICKY TOP NAVIGATION & HINDI MUSIC BAR -->
+    <nav class="sticky top-0 z-50 bg-white shadow-lg border-b border-gray-100">
+        <!-- Hindi Music Player Banner Line -->
+        <div class="bg-gradient-to-r from-red-700 via-amber-500 to-red-700 text-white text-xs md:text-sm py-2 px-4 flex flex-col sm:flex-row justify-between items-center gap-2 font-bold shadow-inner">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-music animate-bounce text-amber-300"></i>
+                <span>ऑर्डर करते समय मधुर हिंदी संगीत का आनंद लें (Enjoy Beautiful Hindi Music):</span>
+            </div>
+            <!-- Audio Tag playing a premium melodious flute/ambient track -->
+            <audio controls class="h-7 opacity-95 rounded bg-amber-100" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" loop>
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo & Owner Name -->
+                <div class="flex flex-col">
+                    <a href="#home" class="text-xl md:text-2xl font-black tracking-wider text-red-600 flex items-center gap-2">
+                        <i class="fa-solid fa-utensils text-amber-500"></i> CRAVING HUB
+                    </a>
+                    <span class="text-xs text-gray-500 font-bold tracking-wide pl-7">By Ankita Sadangi</span>
+                </div>
+                
+                <!-- Readable & Big Clickable Nav Links -->
+                <div class="hidden md:flex items-center space-x-8 text-base font-extrabold text-gray-800">
+                    <a href="#home" class="hover:text-red-600 border-b-2 border-transparent hover:border-red-600 pb-1 transition">Home</a>
+                    <a href="#menu" class="hover:text-red-600 border-b-2 border-transparent hover:border-red-600 pb-1 transition">Our Menu</a>
+                    <a href="#about" class="hover:text-red-600 border-b-2 border-transparent hover:border-red-600 pb-1 transition">About Us</a>
+                    <a href="#contact" class="hover:text-red-600 border-b-2 border-transparent hover:border-red-600 pb-1 transition">Contact</a>
+                </div>
+
+                <!-- Contact & Cart Badge Group -->
+                <div class="flex items-center space-x-3">
+                    <a href="tel:+916371531240" class="bg-amber-500 hover:bg-amber-600 text-gray-950 font-black px-4 py-2.5 rounded-xl text-xs md:text-sm transition flex items-center gap-2 shadow-md">
+                        <i class="fa-solid fa-phone text-red-700 animate-pulse"></i> 63715 31240
+                    </a>
+                    <!-- Floating Cart Icon Trigger -->
+                    <button onclick="toggleCartModal()" class="relative bg-gray-900 hover:bg-red-600 text-white p-3 rounded-xl flex items-center justify-center transition shadow-md">
+                        <i class="fa-solid fa-cart-shopping text-base"></i>
+                        <span id="cart-count-badge" class="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-black w-6 h-6 flex items-center justify-center rounded-full border-2 border-white shadow animate-scale">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO BACKGROUND WELCOME HEADER -->
+    <header id="home" class="relative bg-cover bg-center h-[75vh] flex items-center justify-center text-center px-4" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80');">
+        <div class="text-white max-w-3xl">
+            <span class="bg-red-600 text-xs md:text-sm font-black uppercase px-4 py-2 rounded-full inline-flex items-center gap-2 mb-6 tracking-wide shadow-lg">
+                <i class="fa-solid fa-circle-check text-green-400"></i> Modern 24x7 Restaurant Service
+            </span>
+            <h1 class="text-4xl md:text-6xl font-black mb-4 leading-tight">Taste The Best Varieties <br><span class="text-amber-400">Look, Choose & Order!</span></h1>
+            <p class="text-base md:text-lg text-gray-200 mb-8 max-w-xl mx-auto">नीचे दिए गए हमारे स्वादिष्ट मेनू को देखें, अपनी पसंद की वैरायटी चुनें और तुरंत गरमा-गरम आर्डर करें।</p>
+            <a href="#menu" class="bg-red-600 hover:bg-red-700 text-white font-black text-base px-8 py-4 rounded-full transition duration-300 inline-block shadow-xl uppercase tracking-wider">
+                Browse Restaurant Menu <i class="fa-solid fa-utensils ml-2"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- RESTAURANT MASTER MENU WITH DISH IMAGES -->
+    <main id="menu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-5xl font-black text-gray-900 mb-2 tracking-tight">Our Visual Food Menu Card</h2>
+            <p class="text-gray-500 text-sm md:text-base">Click "Add to Cart" on any food variety below to build your automated bill</p>
+            <div class="h-1.5 w-24 bg-amber-500 mx-auto rounded-full mt-3"></div>
+        </div>
+
+        <!-- CATEGORY 1: CHOWMEIN (NOODLES) VARIETIES -->
+        <section class="mb-16">
+            <h3 class="text-2xl font-black border-b-4 border-amber-400 pb-2 mb-8 flex items-center text-gray-900 uppercase tracking-wide">
+                <i class="fa-solid fa-bowl-food text-amber-600 mr-3 text-3xl"></i> Chowmein Varieties
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Veg Chowmein -->
+                <div class="bg-white rounded-3xl shadow-md border border-gray-100 overflow-hidden hover:shadow-2xl transition duration-300 flex flex-col justify-between">
+                    <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=500&q=80" alt="Veg Chowmein" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h4 class="font-extrabold text-xl text-gray-900">Classic Veg Chowmein</h4>
+                        <p class="text-gray-500 text-xs mt-1">Stir-fried noodles tossed with loaded shredded fresh cabbages and bell peppers.</p>
+                        <div class="flex justify-between items-center mt-4 pt-3 border-t">
+                            <span class="text-gray-950 font-black text-xl">₹120</span>
+                            <button onclick="addToCart('Classic Veg Chowmein', 120)" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-4 py-2 rounded-xl shadow-md transition">Add To Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Mushroom Chowmein -->
+                <div class="bg-white rounded-3xl shadow-md border border-gray-100 overflow-hidden hover:shadow-2xl transition duration-300 flex flex-col justify-between">
+                    <img src="https://images.unsplash.com/photo-1612927601601-6638404737ce?auto=format&fit=crop&w=500&q=80" alt="Mushroom Chowmein" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h4 class="font-extrabold text-xl text-gray-900">Mushroom Chowmein</h4>
+                        <p class="text-gray-500 text-xs mt-1">Fresh button mushrooms sautéed beautifully in chili oil with garlic noodles strips.</p>
+                        <div class="flex justify-between items-center mt-4 pt-3 border-t">
+                            <span class="text-gray-950 font-black text-xl">₹160</span>
+                            <button onclick="addToCart('Mushroom Chowmein', 160)" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-4 py-2 rounded-xl shadow-md transition">Add To Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Chicken Schezwan Chowmein -->
+                <div class="bg-white rounded-3xl shadow-md border border-gray-100 overflow-hidden hover:shadow-2xl transition duration-300 flex flex-col justify-between">
+                    <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=500&q=80" alt="Chicken Chowmein" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h4 class="font-extrabold text-xl text-gray-900">Chicken Schezwan Chowmein</h4>
+                        <p class="text-gray-500 text-xs mt-1">Spicy street style chicken wok noodles mixed heavily with hot Schezwan paste.</p>
+                        <div class="flex justify-between items-center mt-4 pt-3 border-t">
+                            <span class="text-gray-950 font-black text-xl">₹190</span>
+                            <button onclick="addToCart('Chicken Schezwan Chowmein', 190)" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-4 py-2 rounded-xl shadow-md transition">Add To Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORY 2: FRIED RICE VARIETIES -->
+        <section class="mb-16">
+            <h3 class="text-2xl font-black border-b-4 border-amber-400 pb-2 mb-8 flex items-center text-gray-900 uppercase tracking-wide">
+                <i class="fa-solid fa-plate-wheat text-amber-700 mr-3 text-3xl"></i> Fried Rice Varieties
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Veg Fried Rice -->
+                <div class="bg-white rounded-3xl shadow-md border border-gray-100 overflow-hidden hover:shadow-2xl transition duration-300 flex flex-col justify-between">
+                    <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=500&q=80" alt="Veg Fried Rice" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h4 class="font-extrabold text-xl text-gray-900">Veg Fried Rice</h4>
+                        <p class="text-gray-500 text-xs mt-1">Classic premium long grain rice wok-tossed along chopped beans and carrots.</p>
+                        <div class="flex justify-between items-center mt-4 pt-3 border-t">
+                            <span class="text-gray-950 font-black text-xl">₹140</span>
+                            <button onclick="addToCart('Veg Fried Rice', 140)" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-4 py-2 rounded-xl shadow-md transition">Add To Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Double Egg Fried Rice -->
+                <div class="bg-white rounded-3xl shadow-md border border-gray-100 overflow-hidden hover:shadow-2xl transition duration-300 flex flex-col justify-between">
+                    <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=500&q=80" alt="Egg Fried Rice" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h4 class="font-extrabold text-xl text-gray-900">Double Egg Fried Rice</h4>
+                        <p class="text-gray-500 text-xs mt-1">Stir-fried aromatic white rice loaded with double eggs and green scallions.</p>
+                        <div class="flex justify-between items-center mt-4 pt-3 border-t">
+                            <span class="text-gray-950 font-black text-xl">₹170</span>
+                            <button onclick="addToCart('Double Egg Fried Rice', 170)" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-4 py-2 rounded-xl shadow-md transition">Add To Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORY 3: BIRYANI SPECIALS -->
+        <section class="mb-16">
+            <h3 class="text-2xl font-black border-b-4 border-amber-400 pb-2 mb-8 flex items-center text-gray-900 uppercase tracking-wide">
+                <i class="fa-solid fa-mortar-pestle text-orange-600 mr-3 text-3xl"></i> Authentic Biryani Varieties
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                <!-- Chicken Biryani -->
+                <div class="bg-white rounded-3xl shadow-md border border-gray-100 overflow-hidden hover:shadow-2xl transition duration-300 flex flex-col sm:flex-row">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=400&q=80" alt="Chicken Biryani" class="w-full sm:w-48 h-48 sm:h-auto object-cover">
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <h4 class="font-black text-xl text-gray-900">Chicken Dum Biryani</h4>
+                            <p class="text-gray-500 text-xs mt-2">Saffron scented basmati layered with 2 rich spiced chicken leg pieces. Served with Raita.</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-6 pt-4 border-t">
+                            <span class="text-gray-950 font-black text-2xl">₹260</span>
+                            <button onclick="addToCart('Chicken Dum Biryani', 260)" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-md transition">Add To Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Paneer Biryani -->
+                <div class="bg-white rounded-3xl shadow-md border border-gray-100 overflow-hidden hover:shadow-2xl transition duration-300 flex flex-col sm:flex-row">
+                    <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=400&q=80" alt="Paneer Biryani" class="w-full sm:w-48 h-48 sm:h-auto object-cover">
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <h4 class="font-black text-xl text-gray-900">Veg Shahi Paneer Biryani</h4>
+                            <p class="text-gray-500 text-xs mt-2">Slow-cooked handi rice packed heavily with soft layered tikka paneer cubes.</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-6 pt-4 border-t">
+                            <span class="text-gray-950 font-black text-2xl">₹220</span>
+                            <button onclick="addToCart('Veg Paneer Biryani', 220)" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-md transition">Add To Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORY 4: MOMO STEAM BOX -->
+        <section class="mb-16">
+            <h3 class="text-2xl font-black border-b-4 border-amber-400 pb-2 mb-8 flex items-center text-gray-900 uppercase tracking-wide">
+                <i class="fa-solid fa-cloud-meatball text-gray-500 mr-3 text-3xl"></i> Steam Momos Varieties
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Veg Momo -->
+                <div class="bg-white rounded-3xl shadow-md border border-gray-100 overflow-hidden hover:shadow-2xl transition duration-300 flex flex-col justify-between">
+                    <img src="https://images.unsplash.com/photo-1625220194771-7ebedd0b7d10?auto=format&fit=crop&w=500&q=80" alt="Momo" class="w-full h-44 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-bold text-lg text-gray-900">Steamed Veg Momo (8 Pcs)</h4>
+                        <div class="flex justify-between items-center mt-4 pt-2 border-t">
+                            <span class="font-black text-gray-950">₹90</span>
+                            <button onclick="addToCart('Steamed Veg Momo', 90)" class="bg-red-600 text-white font-bold text-xs px-3 py-1.5 rounded-lg shadow">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Chicken Momo -->
+                <div class="bg-white rounded-3xl shadow-md border border-gray-100 overflow-hidden hover:shadow-2xl transition duration-300 flex flex-col justify-between">
+                    <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=500&q=80" alt="Chicken Momo" class="w-full h-44 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-bold text-lg text-gray-900">Steamed Chicken Momo (8 Pcs)</h4>
+                        <div class="flex justify-between items-center mt-4 pt-2 border-t">
+                            <span class="font-black text-gray-950">₹120</span>
+                            <button onclick="addToCart('Steamed Chicken Momo', 120)" class="bg-red-600 text-white font-bold text-xs px-3 py-1.5 rounded-lg shadow">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORY 5: NON-VEG TANDOORI STARTERS -->
+        <section class="mb-16">
+            <h3 class="text-2xl font-black border-b-4 border-amber-400 pb-2 mb-8 flex items-center text-gray-900 uppercase tracking-wide">
+                <i class="fa-solid fa-drumstick-bite text-red-600 mr-3 text-3xl"></i> Non-Veg Tandoori Starters
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Tandoori Chicken -->
+                <div class="bg-white rounded-3xl shadow-md border border-gray-100 overflow-hidden hover:shadow-2xl transition duration-300 flex flex-col justify-between">
+                    <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=500&q=80" class="w-full h-48 object-cover" alt="Tandoori Chicken">
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-900 text-lg">Tandoori Chicken Full Hot</h4>
+                        <div class="flex justify-between items-center mt-3 pt-2 border-t">
+                            <span class="font-black text-gray-950 text-xl">₹420</span>
+                            <button onclick="addToCart('Tandoori Chicken Full', 420)" class="bg-red-600 text-white font-bold text-xs px-4 py-2 rounded-xl shadow">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Wings -->
+                <div class="bg-white rounded-3xl shadow-md border border-gray-100 overflow-hidden hover:shadow-2xl transition duration-300 flex flex-col justify-between">
+                    <img src="https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=500&q=80" class="w-full h-48 object-cover" alt="Wings">
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-900 text-lg">Spicy Peri-Peri Wings (6 Pcs)</h4>
+                        <div class="flex justify-between items-center mt-3 pt-2 border-t">
+                            <span class="font-black text-gray-950 text-xl">₹280</span>
+                            <button onclick="addToCart('Spicy Peri-Peri Wings', 280)" class="bg-red-600 text-white font-bold text-xs px-4 py-2 rounded-xl shadow">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORY 6: DRINKS & REFRESHMENTS -->
+        <section>
+            <h3 class="text-2xl font-black border-b-4 border-amber-400 pb-2 mb-8 flex items-center text-gray-900 uppercase tracking-wide">
+                <i class="fa-solid fa-glass-water text-cyan-500 mr-3 text-3xl"></i> Cold Drinks & Ice Cream
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-6">
+                <div class="bg-white p-5 rounded-2xl border text-center hover:border-amber-400 transition">
+                    <i class="fa-solid fa-bottle-water text-3xl text-red-500 block mb-2"></i>
+                    <h4 class="font-bold text-sm text-gray-900">Coca Cola Can</h4>
+                    <span class="text-red-600 font-extrabold text-sm block mt-1">₹50</span>
+                    <button onclick="addToCart('Coca Cola Can', 50)" class="mt-3 bg-gray-950 text-white text-xs font-bold px-4 py-1.5 rounded-lg">Add</button>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border text-center hover:border-amber-400 transition">
+                    <i class="fa-solid fa-ice-cream text-3xl text-pink-500 block mb-2"></i>
+                    <h4 class="font-bold text-sm text-gray-900">Double Chocolate Fudge</h4>
+                    <span class="text-red-600 font-extrabold text-sm block mt-1">₹120</span>
+                    <button onclick="addToCart('Double Chocolate Fudge', 120)" class="mt-3 bg-gray-950 text-white text-xs font-bold px-4 py-1.5 rounded-lg">Add</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- READABLE ABOUT US SECTION -->
+    <section id="about" class="bg-amber-50 py-16 border-t border-b border-amber-100">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-black text-gray-900 mb-4">About Our Premium Kitchen Setup</h2>
+            <p class="text-gray-700 text-base leading-relaxed font-medium">Owned and successfully supervised by <strong>Ankita Sadangi</strong>, Craving Hub represents top-notch local culinary expertise operating non-stop for 24 hours. Every single plate of Chowmein, Biryani, or grilled appetizer is safely packaged inside specialized moisture-locked thermal covers so it arrives steaming hot directly at your doorstep.</p>
+        </div>
+    </section>
+
+    <!-- READABLE FOOTER & CONTACT SECTION -->
+    <footer id="contact" class="bg-gray-950 text-gray-300 py-12 border-t-4 border-red-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h4 class="text-white font-black text-xl mb-3 tracking-wider">CRAVING HUB</h4>
+                <p class="text-xs text-gray-400 leading-relaxed">Experience elite dining flavor variety from our multi-cuisine setup running non-stop 24 hours a day.</p>
+                <span class="text-amber-400 font-bold text-xs mt-3 block"><i class="fa-solid fa-user-shield mr-1"></i> Owner: Ankita Sadangi</span>
+            </div>
+            <div>
+                <h4 class="text-white font-bold text-base mb-3 uppercase tracking-wider">Navigation</h4>
+                <ul class="space-y-2 text-xs font-semibold text-gray-400">
+                    <li><a href="#home" class="hover:text-amber-400 transition block">← Return To Home Header</a></li>
+                    <li><a href="#menu" class="hover:text-amber-400 transition block">→ Look At Dish Varieties</a></li>
+                    <li><a href="#about" class="hover:text-amber-400 transition block">↓ Read About Us Story</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold text-base mb-3 uppercase tracking-wider">Restaurant Contact</h4>
+                <ul class="text-xs space-y-3">
+                    <li class="text-white font-black text-lg flex items-center">
+                        <i class="fa-solid fa-phone-volume text-amber-400 mr-2"></i>
+                        <a href="tel:+916371531240" class="hover:underline text-amber-400">63715 31240</a>
+                    </li>
+                    <li class="text-gray-400"><i class="fa-solid fa-envelope mr-2"></i> ankita.sadangi@cravinghub.in</li>
+                    <li class="text-gray-400"><i class="fa-solid fa-location-dot mr-2"></i> Ground Floor Food Complex Plaza, Commercial Sector, India</li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center text-xs text-gray-700 mt-12 pt-6 border-t border-gray-900">
+            &copy; 2026 Craving Hub. Crafted beautifully for Ankita Sadangi.
+        </div>
+    </footer>
+
+    <!-- CART SIDE/CENTER MODAL INTERACTION -->
+    <div id="cart-modal" class="fixed inset-0 z-50 bg-black bg-opacity-60 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-md overflow-hidden shadow-2xl animate-fade-in">
+            <div class="bg-gray-950 text-white px-5 py-4 flex justify-between items-center">
+                <h3 class="font-black text-base flex items-center gap-2">
+                    <i class="fa-solid fa-cart-shopping text-amber-400"></i> Selected Restaurant Cart
+                </h3>
+                <button onclick="toggleCartModal()" class="text-gray-400 text-xl font-bold hover:text-white">&times;</button>
+            </div>
+            <div id="cart-items-wrapper" class="p-5 overflow-y-auto max-h-48 space-y-3 divide-y divide-gray-100">
+                <p class="text-gray-400 text-center py-6">Your cart is completely empty.</p>
+            </div>
+            <div class="bg-gray-50 p-5 border-t">
+                <div class="flex justify-between font-bold text-gray-900 text-base pb-2">
+                    <span>Net Bill Total:</span>
+                    <span id="cart-total-price-rupees" class="text-red-600 font-black text-xl">₹0</span>
+                </div>
+                <button onclick="generateBillInvoice()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl mt-3 text-sm uppercase tracking-wide">
+                    Generate Final Invoice & Pay
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIGITAL INVOICE RECEIPT MODAL WITH MULTIPLE PAY CHANNELS -->
+    <div id="invoice-modal" class="fixed inset-0 z-50 bg-black bg-opacity-70 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-sm p-6 shadow-2xl border-t-8 border-amber-500">
+            <div class="text-center mb-4">
+                <h3 class="font-black text-lg text-gray-900">CRAVING HUB INVOICE</h3>
+                <p class="text-xs text-gray-400 font-medium">Proprietor: Ankita Sadangi | 63715 31240</p>
+                <div class="border-b my-3"></div>
+            </div>
+            <div id="invoice-items-list" class="space-y-2 text-xs text-gray-700"></div>
+            <div class="border-b border-dashed my-4"></div>
+            <div class="flex justify-between font-black text-gray-900 text-sm mb-6">
+                <span>NET PAYABLE TOTAL:</span>
+                <span id="invoice-final-amount" class="text-red-600 text-lg">₹0</span>
+            </div>
+            <div class="space-y-2">
+                <!-- UPI Intent Calling Endpoint Deep-Link -->
+                <a id="upi-pay-button" href="#" class="w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 text-xs transition shadow-md hover:bg-indigo-700">
+                    <i class="fa-solid fa-mobile-screen-button"></i> Open App To Pay Ankita (UPI)
+                </a>
+                <button onclick="alert('Order successfully submitted as Cash On Delivery! Kitchen Fleet is preparing.'); closeInvoiceModal();" class="w-full bg-gray-900 text-white font-bold py-2 rounded-xl text-xs hover:bg-gray-800">
+                    Proceed via Cash on Delivery (COD)
+                </button>
+                <button onclick="closeInvoiceModal()" class="w-full bg-gray-100 text-gray-400 py-1.5 rounded-xl text-xs hover:bg-gray-200">
+                    Cancel & Edit
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESTRUCTURING APP LOGIC STATE MANAGEMENT -->
+    <script>
+        let globalCart = [];
+        let finalPayableBill = 0;
+
+        function addToCart(itemName, priceInRupees) {
+            const index = globalCart.findIndex(item => item.name === itemName);
+            if (index > -1) {
+                globalCart[index].quantity += 1;
+            } else {
+                globalCart.push({ name: itemName, price: priceInRupees, quantity: 1 });
+            }
+            renderCartUpdates();
+        }
+
+        function removeFromCart(itemName) {
+            const index = globalCart.findIndex(item => item.name === itemName);
+            if (index > -1) {
+                globalCart[index].quantity -= 1;
+                if (globalCart[index].quantity <= 0) globalCart.splice(index, 1);
+            }
+            renderCartUpdates();
+        }
+
+        function renderCartUpdates() {
+            const badge = document.getElementById('cart-count-badge');
+            const wrapper = document.getElementById('cart-items-wrapper');
+            const priceText = document.getElementById('cart-total-price-rupees');
+            let totalQty = 0, totalPrice = 0;
+
+            if (globalCart.length === 0) {
+                wrapper.innerHTML = `<p class="text-gray-400 text-center py-6">Your cart is empty.</p>`;
+            } else {
+                wrapper.innerHTML = '';
+                globalCart.forEach(item => {
+                    totalQty += item.quantity;
+                    totalPrice += (item.price * item.quantity);
+                    wrapper.innerHTML += `
+                        <div class="flex justify-between items-center pt-2 first:pt-0">
+                            <div>
+                                <h5 class="font-bold text-gray-900 text-xs">${item.name}</h5>
+                                <span class="text-xs text-amber-600 font-extrabold">₹${item.price}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="removeFromCart('${item.name}')" class="bg-gray-200 text-gray-800 w-5 h-5 font-bold rounded flex items-center justify-center text-xs">-</button>
+                                <span class="font-bold text-xs">${item.quantity}</span>
+                                <button onclick="addToCart('${item.name}', ${item.price})" class="bg-gray-200 text-gray-800 w-5 h-5 font-bold rounded flex items-center justify-center text-xs">+</button>
+                            </div>
+                        </div>`;
+                });
+            }
+            badge.innerText = totalQty;
+            priceText.innerText = '₹' + totalPrice;
+            finalPayableBill = totalPrice;
+        }
+
+        function toggleCartModal() {
+            document.getElementById('cart-modal').classList.toggle('hidden');
+        }
+
+        function generateBillInvoice() {
+            if (globalCart.length === 0) { alert('Your cart is empty.'); return; }
+            document.getElementById('cart-modal').classList.add('hidden');
+            const list = document.getElementById('invoice-items-list');
+            list.innerHTML = '';
+            globalCart.forEach(item => {
+                list.innerHTML += `<div class="flex justify-between"><span>${item.name} x${item.quantity}</span><span>₹${item.price * item.quantity}</span></div>`;
+            });
+            document.getElementById('invoice-final-amount').innerText = '₹' + finalPayableBill;
+            
+            // Standard Smartphone Deep Linking for UPI routing to Ankita Sadangi
+            const upiUrl = `upi://pay?pa=6371531240@upi&pn=Ankita%20Sadangi&am=${finalPayableBill}&cu=INR&tn=CravingHubOrder`;
+            document.getElementById('upi-pay-button').setAttribute('href', upiUrl);
+            document.getElementById('invoice-modal').classList.remove('hidden');
+        }
+
+        function closeInvoiceModal() {
+            document.getElementById('invoice-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
